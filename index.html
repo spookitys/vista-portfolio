@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio</title>
+  <link rel="icon" href="assets/avatar.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="window">
+    <!-- Title bar: the caption buttons are decoration only -->
+    <header class="titlebar">
+      <span class="orb" aria-hidden="true"></span>
+      <span class="window-title" id="window-title">Portfolio</span>
+      <div class="caption" aria-hidden="true">
+        <span class="cap cap-min"></span>
+        <span class="cap cap-max"></span>
+        <span class="cap cap-close"></span>
+      </div>
+    </header>
+
+    <div class="chrome">
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button class="tab" role="tab" id="tab-profile" aria-controls="profile" data-tab="profile">Profile</button>
+        <button class="tab" role="tab" id="tab-portfolio" aria-controls="portfolio" data-tab="portfolio">Portfolio</button>
+        <button class="tab" role="tab" id="tab-contact" aria-controls="contact" data-tab="contact">Contact</button>
+      </nav>
+
+      <div class="toolbar" aria-hidden="true">
+        <span class="navbtn back"></span>
+        <span class="navbtn forward"></span>
+        <div class="address" id="address">http://portfolio/profile</div>
+        <div class="search">Search...</div>
+      </div>
+    </div>
+
+    <div class="viewport" id="viewport">
+      <!-- Profile -->
+      <section class="page" role="tabpanel" id="profile" aria-labelledby="tab-profile">
+        <div class="profile">
+          <div class="avatar-frame">
+            <img id="avatar" alt="Profile picture">
+          </div>
+          <div class="intro">
+            <h1 id="name"></h1>
+            <p class="tagline" id="tagline"></p>
+            <p id="bio"></p>
+          </div>
+        </div>
+        <div class="panel">
+          <h2 class="panel-head">Stat board</h2>
+          <dl class="stats" id="stats"></dl>
+        </div>
+      </section>
+
+      <!-- Portfolio -->
+      <section class="page" role="tabpanel" id="portfolio" aria-labelledby="tab-portfolio" hidden>
+        <h1>Portfolio</h1>
+        <div class="cards" id="cards"></div>
+      </section>
+
+      <!-- Contact -->
+      <section class="page" role="tabpanel" id="contact" aria-labelledby="tab-contact" hidden>
+        <h1>Contact</h1>
+        <p id="contact-intro"></p>
+        <div class="contact-grid">
+          <div class="panel">
+            <h2 class="panel-head">Find me</h2>
+            <ul class="methods" id="methods"></ul>
+          </div>
+          <div class="panel">
+            <h2 class="panel-head">Send a message</h2>
+            <form id="message-form">
+              <label>Your name
+                <input name="name" maxlength="80" required autocomplete="name">
+              </label>
+              <label><span>How can I reply? <small>(optional)</small></span>
+                <input name="reply" maxlength="200" placeholder="Email or Discord username">
+              </label>
+              <label>Message
+                <textarea name="message" rows="5" maxlength="1500" required></textarea>
+              </label>
+              <!-- Hidden from people; bots that fill it in are ignored -->
+              <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <button class="aero-btn" type="submit">Send</button>
+              <p class="form-status" id="form-status" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="statusbar">
+      <span>Done</span>
+      <span>Internet | Protected Mode: On</span>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
